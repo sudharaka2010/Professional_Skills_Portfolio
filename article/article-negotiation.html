@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Negotiation Skills — Sudharaka Lakshan</title>
+  <meta name="description" content="Distributive vs integrative approaches; reflections from class role-plays." />
+
+  <!-- Inter font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    /* ====== Theme ====== */
+    :root{
+      --bg:#0b0c12;
+      --bg-elev: #11131b;
+      --text:#eef0f6;
+      --muted:#b6bdd2;
+      --line:#232636;
+      --accent:#7c5cff;
+      --accent-2:#25d0a6;
+      --chip:#1a1d29;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:16px;
+      --radius-sm:12px;
+      --container:1100px;
+    }
+
+    /* ====== Reset / base ====== */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;
+      line-height:1.6;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(124,92,255,.12), transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, rgba(37,208,166,.10), transparent 55%),
+        linear-gradient(180deg, #0a0b11, #0c0d14 35%, #0a0b11 100%);
+      background-attachment: fixed;
+    }
+    img{max-width:100%;display:block}
+    a{color:var(--text);text-decoration:none}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem .9rem;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
+    .btn:hover{border-color:#2f3448}
+
+    /* ====== Layout ====== */
+    .container{max-width:var(--container);margin-inline:auto;padding:24px}
+    .section{padding:88px 0 56px}
+
+    /* ====== Top nav ====== */
+    .nav{
+      position:sticky;top:0;z-index:10;
+      backdrop-filter:saturate(140%) blur(10px);
+      background:linear-gradient(to bottom, rgba(11,12,18,.9), rgba(11,12,18,.65));
+      border-bottom:1px solid var(--line);
+    }
+    .nav .inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.3px}
+    .brand .logo{
+      display:grid;place-items:center;width:28px;height:28px;border-radius:8px;
+      background:linear-gradient(135deg,var(--accent),#5a46f8);
+      color:white;font-weight:800;box-shadow:var(--shadow)
+    }
+    .nav-links{display:flex;gap:10px}
+    .nav-link{
+      padding:.5rem .8rem;border-radius:999px;border:1px solid transparent;color:var(--muted)
+    }
+    .nav-link.active,.nav-link:hover{color:var(--text);border-color:var(--line);background:var(--chip)}
+
+    /* ====== Breadcrumb / meta ====== */
+    .back-link{display:inline-flex;align-items:center;gap:.5rem;color:var(--muted)}
+    .back-link:hover{color:var(--text)}
+    .article-header{
+      margin-top:18px;margin-bottom:10px;padding:18px;border-radius:var(--radius);
+      background:linear-gradient(180deg, rgba(124,92,255,.10), rgba(28,31,44,.35));
+      border:1px solid var(--line)
+    }
+    .article-title{margin:0 0 8px;font-size:clamp(30px,3vw,40px);line-height:1.15;letter-spacing:.2px}
+    .article-meta-large{
+      display:flex;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:.95rem
+    }
+    .chip{
+      display:inline-flex;align-items:center;gap:.5rem;
+      padding:.35rem .65rem;border-radius:999px;background:var(--chip);border:1px solid var(--line);
+      color:var(--muted);font-size:.85rem
+    }
+
+    /* ====== Article card ====== */
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.00));
+      border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)
+    }
+    .article-content{padding:26px}
+    .article-content h2{
+      margin-top:28px;margin-bottom:12px;font-size:1.4rem;letter-spacing:.2px
+    }
+    .article-content p{color:#dfe3f4}
+    .article-content ul{padding-left:1.2rem}
+    .article-content li{margin:.3rem 0}
+    .muted{color:var(--muted)}
+
+    /* ====== Tables ====== */
+    .table-wrap{
+      overflow:auto;border:1px solid var(--line);border-radius:var(--radius-sm);background:#0f1220
+    }
+    table{width:100%;border-collapse:collapse;min-width:720px}
+    thead th{
+      text-align:left;background:#111526;color:#cfd6ea;font-weight:700;font-size:.9rem
+    }
+    th,td{padding:12px 14px;border-bottom:1px solid #1f2232;vertical-align:top}
+    tbody tr:last-child td{border-bottom:none}
+    tbody tr:hover td{background:#0f1423}
+
+    /* ====== Media / video ====== */
+    .media{
+      display:grid;gap:16px;margin:18px 0 8px
+    }
+    .media .video{
+      border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:var(--shadow)
+    }
+    .video iframe,.video video{width:100%;height:560px;display:block}
+    @media (max-width: 800px){
+      .video iframe,.video video{height:220px}
+    }
+
+    /* ====== Footer ====== */
+    .footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);text-align:center}
+
+    /* ====== Helpers ====== */
+    .stack{display:flex;flex-wrap:wrap;gap:8px}
+    .kicker{color:var(--accent-2);font-weight:700;font-size:.9rem;letter-spacing:.4px;text-transform:uppercase}
+    .spacer{height:8px}
+  </style>
+</head>
+<body>
+  <!-- ====== Nav ====== -->
+  <header class="nav">
+    <div class="container inner">
+      <a href="../index.html" class="brand" aria-label="Back to Home">
+        <span class="logo"></span> <span>Professional Skills</span>
+      </a>
+      <nav class="nav-links" role="navigation">
+        <a href="../index.html#home" class="nav-link">Home</a>
+        <a href="../index.html#articles" class="nav-link active">Articles</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ====== Main ====== -->
+  <main class="section">
+    <div class="container" data-aos="fade-up">
+      <a class="back-link btn" href="../index.html#articles" aria-label="Back to Articles">← Back to Articles</a>
+
+      <header class="article-header card" role="banner">
+        <p class="kicker">Lecture Note</p>
+        <h1 class="article-title">Negotiation Skills</h1>
+        <div class="article-meta-large">
+          <span class="chip"> <span>2025-09-02</span></span>
+          <span class="chip"> <span>LO4</span></span>
+          <span class="chip"> <span>Negotiation</span></span>
+          <span class="chip"><span>7 min read</span></span>
+        </div>
+      </header>
+
+      <!-- ====== Optional video section ====== -->
+      <section class="card media" aria-labelledby="video-title" data-aos="fade-up" data-aos-delay="60">
+        <div class="article-content">
+          <h2 id="video-title">Short clip — example of integrative bargaining</h2>
+          <p class="muted">A quick demonstration of asking “why” to uncover interests and bundle issues.</p>
+        </div>
+        <div class="video">
+          <!-- Option A: self-hosted (replace src) -->
+          <video controls preload="metadata" poster="../assets/negotiation-poster.jpg">
+            <source src="https://www.youtube.com/watch?v=BLBRRNwMZNE" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+
+          <!-- Option B: YouTube (uncomment if you prefer and remove the <video> above)
+          <iframe
+            src="https://www.youtube.com/watch?v=BLBRRNwMZNE"
+            title="Negotiation example" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          -->
+        </div>
+      </section>
+
+      <!-- ====== Article ====== -->
+      <article class="card article-content" data-aos="fade-up" data-aos-delay="120">
+        <p><strong>Overview:</strong> This session compared <em>distributive</em> (win–lose) and <em>integrative</em> (win–win) bargaining. I practiced preparation frameworks (BATNA, ZOPA, interests vs. positions), ran role-plays, and measured outcomes to see which strategies delivered better value and relationships.</p>
+
+        <h2>Define — What is negotiation?</h2>
+        <p>Negotiation is a structured conversation to reach agreement under constraints. Good negotiators prepare, explore interests, trade variables, and close clearly. The aim is not just a deal—but a <strong>good</strong> deal that’s executable and preserves the relationship.</p>
+
+        <h2>Core concepts (quick guide)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Concept</th><th>Meaning</th><th>How I used it</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>BATNA</td><td>Best Alternative To a Negotiated Agreement</td><td>Listed my walk-away and upgrade options before each role-play</td></tr>
+              <tr><td>Reservation point</td><td>Least acceptable outcome before walking away</td><td>Set a clear floor/ceiling in numbers</td></tr>
+              <tr><td>ZOPA</td><td>Zone Of Possible Agreement</td><td>Estimated overlap based on research & role brief</td></tr>
+              <tr><td>Positions vs Interests</td><td>What they ask for vs why they need it</td><td>Asked “why” to surface hidden variables (time, risk, quality)</td></tr>
+              <tr><td>Issues & variables</td><td>All tradable elements</td><td>Bundled price, timeline, support, scope, visibility, payment terms</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Standard rules I follow</h2>
+        <ul>
+          <li><strong>Prepare in writing:</strong> goals, BATNA, reservation point, tradeables, questions.</li>
+          <li><strong>Open with curiosity:</strong> ask about priorities; listen more than I speak early on.</li>
+          <li><strong>Make packages:</strong> trade across issues (e.g., faster delivery for clearer scope).</li>
+          <li><strong>Label concessions:</strong> say what I’m giving and why; ask for something in return.</li>
+          <li><strong>Be specific:</strong> numbers, dates, owners—avoid vague promises.</li>
+          <li><strong>Summarise & confirm:</strong> restate terms and next steps in writing.</li>
+        </ul>
+
+        <h2>Preparation canvas (my template)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Section</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>Objective</td><td>What good looks like (primary and fallback)</td></tr>
+              <tr><td>BATNA</td><td>My alternative and how to strengthen it</td></tr>
+              <tr><td>Reservation point</td><td>Walk-away threshold (with rationale)</td></tr>
+              <tr><td>Counterparty interests</td><td>What they value (evidence/questions)</td></tr>
+              <tr><td>Issues & tradeables</td><td>Price, scope, timeline, support, payment, publicity</td></tr>
+              <tr><td>First offer strategy</td><td>Anchor? or invite their offer? Why?</td></tr>
+              <tr><td>Concessions plan</td><td>Sequence and conditions (“if/then” trades)</td></tr>
+              <tr><td>Closing & follow-up</td><td>Who writes summary, by when</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Role-play outcomes (snapshot)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Scenario</th><th>Approach</th><th>Result</th><th>Relationship</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Software feature scope</td>
+                <td>Integrative: traded scope for timeline & testing</td>
+                <td>Scope reduced 15%, deadline met</td>
+                <td>Improved</td>
+                <td>Bundle offer beat single-issue haggling</td>
+              </tr>
+              <tr>
+                <td>Part-time internship pay</td>
+                <td>Mixed: anchored salary, traded hours & visibility</td>
+                <td>Rate slightly lower, got mentorship & public repo credit</td>
+                <td>Neutral → Positive</td>
+                <td>Labeled concessions; captured career value</td>
+              </tr>
+              <tr>
+                <td>Vendor discount</td>
+                <td>Distributive: hard anchor, limited info</td>
+                <td>Small price win</td>
+                <td>Weaker</td>
+                <td>Poor info sharing; no bundles available</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Useful phrases</h2>
+        <ul>
+          <li>“So we can solve the right problem—what matters most to you here?”</li>
+          <li>“If we can bring the date forward, could we narrow scope to A + B?”</li>
+          <li>“I can move on X <em>if</em> we agree Y and Z.”</li>
+          <li>“To confirm, here’s what we’ve agreed and who owns what by when…”</li>
+        </ul>
+
+        <h2>What I did</h2>
+        <p>Practiced distributive vs integrative bargaining, used a written prep canvas, and recorded results (value and relationship) after each role-play to compare payoffs and behaviors.</p>
+
+        <h2>Reflection</h2>
+        <p>Integrative strategies consistently produced better joint outcomes and stronger relationships. The biggest difference was <em>preparation</em>: when my BATNA and tradeables were clear, I negotiated calmly and creatively.</p>
+
+        <h2>What I learned in this lecture</h2>
+        <ul>
+          <li>Anchors shape expectations—use them with evidence, or invite theirs to learn priorities.</li>
+          <li>Packages beat single-issue bargaining because they respect different priorities.</li>
+          <li>Clear written summaries prevent “phantom deals.”</li>
+        </ul>
+
+        <h2>Next steps</h2>
+        <ul>
+          <li>Apply the prep canvas to upcoming stakeholder discussions.</li>
+          <li>Create a concessions playbook for common trades (scope ↔ timeline ↔ support).</li>
+          <li>Track outcomes in a spreadsheet to spot patterns and improve.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> Sudharaka Lakshan</div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.AOS) AOS.init({ duration: 650, once: true, easing: 'ease-out' });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>

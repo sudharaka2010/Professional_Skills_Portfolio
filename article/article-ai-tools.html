@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Study on Student Capabilities & Gen AI Tools — Sudharaka Lakshan</title>
+  <meta name="description" content="Exploring how students can leverage AI to enhance productivity and learning." />
+
+  <!-- Inter font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg:#0b0c12;
+      --text:#eef0f6;
+      --muted:#b6bdd2;
+      --line:#232636;
+      --chip:#1a1d29;
+      --radius:16px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --container:1100px;
+      --accent:#7c5cff;
+      --accent-2:#25d0a6;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;
+      line-height:1.6;color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 8% -10%, rgba(124,92,255,.12), transparent 60%),
+        radial-gradient(900px 500px at 92% 8%, rgba(37,208,166,.10), transparent 55%),
+        linear-gradient(180deg,#0a0b11,#0c0d14 35%,#0a0b11 100%);
+      background-attachment:fixed;
+    }
+    a{color:var(--text);text-decoration:none}
+    .container{max-width:var(--container);margin:auto;padding:24px}
+    .section{padding:88px 0 56px}
+
+    /* Nav */
+    .nav{
+      position:sticky;top:0;z-index:10;
+      backdrop-filter:blur(10px);
+      background:rgba(11,12,18,.85);
+      border-bottom:1px solid var(--line);
+    }
+    .nav .inner{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:800}
+    .brand .logo{
+      display:grid;place-items:center;width:28px;height:28px;border-radius:8px;
+      background:linear-gradient(135deg,var(--accent),#5a46f8);color:#fff;box-shadow:var(--shadow)
+    }
+    .nav-links{display:flex;gap:10px}
+    .nav-link{padding:.5rem .8rem;border-radius:999px;color:var(--muted)}
+    .nav-link.active,.nav-link:hover{background:var(--chip);color:var(--text)}
+
+    /* Article shell */
+    .back-link{display:inline-block;margin-bottom:1rem;color:var(--muted)}
+    .article-header{
+      margin-bottom:20px;padding:20px;border-radius:var(--radius);
+      background:linear-gradient(180deg,rgba(124,92,255,.1),rgba(28,31,44,.35));
+      border:1px solid var(--line)
+    }
+    /* Title + small image */
+    .title-row{
+      display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    }
+    .article-title{margin:0;font-size:clamp(26px,3vw,36px);line-height:1.15}
+    .title-img{
+      width:54px;height:54px;object-fit:cover;border-radius:10px;flex:0 0 auto;opacity:.95;
+      border:1px solid var(--line);box-shadow:var(--shadow)
+    }
+    .article-meta-large{display:flex;gap:10px;color:var(--muted);font-size:.9rem;margin-top:8px}
+
+    .card{background:#0f1120;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .article-content{padding:26px}
+    .article-content h2{margin-top:28px;margin-bottom:12px;font-size:1.3rem}
+    .article-content p{color:#dfe3f4}
+    ul{padding-left:1.2rem}
+    li{margin:.35rem 0}
+
+    .footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);text-align:center}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container inner">
+      <a href="../index.html" class="brand"><span class="logo"></span><span>Professional Skills</span></a>
+      <nav class="nav-links" role="navigation">
+        <a href="../index.html#home" class="nav-link">Home</a>
+        <a href="../index.html#articles" class="nav-link active">Articles</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" data-aos="fade-up">
+      <a class="back-link" href="../index.html#articles">&larr; Back to Articles</a>
+
+      <header class="article-header card">
+        <div class="title-row">
+          <h1 class="article-title">Study on Student Capabilities & Gen AI Tools</h1>
+          <!-- Small image right after the title -->
+          <img src="../assets/ai.jpg" class="title-img" alt="AI tools icon">
+        </div>
+        <div class="article-meta-large">
+          <span>2025-07-08</span>
+          <span>Tags: AI, Research</span>
+          <span style="background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:.2rem .6rem;">5–7 min read</span>
+        </div>
+      </header>
+
+      <article class="card article-content">
+        <p><strong>Overview:</strong> Generative AI can extend student capability—faster drafting, clearer explanations, code assistance—<em>if</em> it’s used responsibly. This session focused on practical workflows that keep learning authentic and academic integrity intact.</p>
+
+        <h2>Define — What does “capability with AI” mean?</h2>
+        <p>Using AI to <strong>amplify</strong> your thinking, not replace it. You remain the author: set goals, design prompts, verify outputs, cite sources, and reflect on what you learned. AI is a study partner that speeds up routine work and offers feedback, while you make the final decisions.</p>
+
+        <h2>Standard rules for responsible AI use</h2>
+        <ul>
+          <li><strong>Be transparent:</strong> follow module guidance; disclose AI assistance when required.</li>
+          <li><strong>Verify facts & citations:</strong> cross-check with credible sources; don’t copy invented references.</li>
+          <li><strong>Keep your voice:</strong> rewrite in your own style; show reasoning steps and drafts.</li>
+          <li><strong>Protect data:</strong> don’t paste confidential details or assessable questions that aren’t allowed.</li>
+          <li><strong>Cite properly:</strong> reference sources you actually used; acknowledge AI as a tool if policy requires.</li>
+        </ul>
+
+        <h2>My AI toolkit & workflows</h2>
+        <ul>
+          <li><strong>Reading & notes:</strong> ask for plain-language summaries, then <em>generate questions</em> I should be able to answer.</li>
+          <li><strong>Writing:</strong> outline → draft → tighten. Use AI for structure and clarity; I add examples and references.</li>
+          <li><strong>Coding:</strong> get starter snippets or tests, but run locally and explain each line in my own comments.</li>
+          <li><strong>Planning:</strong> turn a brief into a checklist with milestones and risks; review weekly.</li>
+          <li><strong>Reflection:</strong> after submission, ask “what would I improve next time?” to capture learning.</li>
+        </ul>
+
+        <h2>What I did</h2>
+        <p>I tested summarisation and code-assist tools on course readings and small Java/Python exercises. I wrote prompt templates (clarify task, constraints, examples, output format) and created a two-step check: <em>verification</em> (facts, references) and <em>evaluation</em> (does this meet the LO?).</p>
+
+        <h2>Reflection</h2>
+        <p>AI reduced drafting time and helped me see alternative solutions, but the quality jump came from my verification step. Treating AI output as a <em>first draft</em> keeps me in control and preserves my voice.</p>
+
+        <h2>What I learned in this lecture</h2>
+        <ul>
+          <li>Good prompts are specific about <em>intent</em>, <em>audience</em>, and <em>format</em>.</li>
+          <li>Verification checklists prevent subtle errors from slipping into submissions.</li>
+          <li>AI is best at scaffolding (structure, examples), while I provide judgement and originality.</li>
+        </ul>
+
+        <h2>Next steps</h2>
+        <ul>
+          <li>Publish short guides for classmates on safe, effective AI use.</li>
+          <li>Maintain a prompt library with examples for reading, writing, and coding tasks.</li>
+          <li>Add side-by-side “AI draft → my revision” samples in this portfolio to evidence learning.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> Sudharaka Lakshan</div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.AOS) AOS.init({ duration: 700, once: true });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>

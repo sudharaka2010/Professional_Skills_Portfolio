@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Emotional Intelligence — Sudharaka Lakshan</title>
+  <meta name="description" content="Self-awareness, empathy, and relationship skills in professional settings." />
+
+  <!-- Inter font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg:#0b0c12;
+      --text:#eef0f6;
+      --muted:#b6bdd2;
+      --line:#232636;
+      --chip:#1a1d29;
+      --radius:16px;
+      --radius-sm:12px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --container:1100px;
+      --accent:#7c5cff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;
+      line-height:1.6;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 8% -10%, rgba(124,92,255,.12), transparent 60%),
+        radial-gradient(900px 500px at 92% 8%, rgba(37,208,166,.10), transparent 55%),
+        linear-gradient(180deg,#0a0b11,#0c0d14 35%,#0a0b11 100%);
+      background-attachment:fixed;
+      overflow-x:hidden;
+    }
+    a{color:var(--text);text-decoration:none}
+    .container{max-width:var(--container);margin:auto;padding:24px}
+    .section{padding:88px 0 56px}
+
+    /* Nav */
+    .nav{
+      position:sticky;top:0;z-index:10;
+      backdrop-filter:blur(10px);
+      background:rgba(11,12,18,.85);
+      border-bottom:1px solid var(--line);
+    }
+    .nav .inner{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:.5rem;font-weight:800}
+    .nav-links{display:flex;gap:10px}
+    .nav-link{padding:.5rem .8rem;border-radius:999px;color:var(--muted)}
+    .nav-link.active,.nav-link:hover{background:var(--chip);color:var(--text)}
+
+    .back-link{display:inline-block;margin-bottom:1rem;color:var(--muted)}
+    .article-header{
+      margin-bottom:20px;padding:20px;border-radius:var(--radius);
+      background:linear-gradient(180deg,rgba(124,92,255,.1),rgba(28,31,44,.35));
+      border:1px solid var(--line)
+    }
+    .article-title{margin:0;font-size:clamp(28px,3vw,38px)}
+    .article-meta-large{display:flex;gap:10px;color:var(--muted);font-size:.9rem}
+
+    .article-content{
+      padding:26px;background:#0f1120;border-radius:var(--radius);
+      border:1px solid var(--line);box-shadow:var(--shadow)
+    }
+    .article-content h2{margin-top:28px;margin-bottom:12px;font-size:1.3rem}
+    .article-content p{color:#dfe3f4}
+    ul{padding-left:1.2rem}
+    li{margin:.3rem 0}
+
+    /* Tables */
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:var(--radius-sm);background:#0f1220;margin:1rem 0}
+    table{width:100%;border-collapse:collapse;min-width:640px}
+    th,td{padding:12px 14px;border-bottom:1px solid #1f2232;vertical-align:top}
+    thead th{background:#111526;color:#cfd6ea;text-align:left}
+    tbody tr:last-child td{border-bottom:none}
+    tbody tr:hover td{background:#0f1423}
+
+    .footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);text-align:center}
+
+    /* ===== Emoji “wall stickers” ===== */
+    .emoji-stickers{
+      position:fixed;inset:0;pointer-events:none;user-select:none;z-index:0;
+      opacity:.18; /* global softness */
+    }
+    .emoji-stickers span{
+      position:absolute;font-size:clamp(28px,4vw,48px);
+      filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));
+      animation: float 22s linear infinite;
+      will-change: transform;
+    }
+    /* positions around edges */
+    .e1{top:6%; left:2%}
+    .e2{top:18%; right:4%}
+    .e3{bottom:14%; left:6%}
+    .e4{bottom:8%; right:8%}
+    .e5{top:42%; left:-6%}
+    .e6{top:60%; right:-4%}
+    .e7{top:8%; left:50%; transform:translateX(-50%)}
+    .e8{bottom:40%; right:50%; transform:translateX(50%)}
+    /* gentle drift */
+    @keyframes float{
+      0%   {transform: translateY(0) rotate(0deg)}
+      50%  {transform: translateY(-8px) rotate(3deg)}
+      100% {transform: translateY(0) rotate(0deg)}
+    }
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .emoji-stickers span{animation:none}
+    }
+    /* lift content above stickers */
+    main, header.nav, .footer{position:relative;z-index:1}
+  </style>
+</head>
+<body>
+  <!-- Emoji wall stickers -->
+  <div class="emoji-stickers" aria-hidden="true">
+    <span class="e1">🧠</span>
+    <span class="e2">🤝</span>
+    <span class="e3">✨</span>
+    <span class="e4">🎯</span>
+    <span class="e5">💬</span>
+    <span class="e6">🫶</span>
+    <span class="e7">🌿</span>
+    <span class="e8">🙂</span>
+  </div>
+
+  <header class="nav">
+    <div class="container inner">
+      <a href="../index.html" class="brand">{"/>"} <span>Sudharaka</span></a>
+      <nav class="nav-links" role="navigation">
+        <a href="../index.html#home" class="nav-link">Home</a>
+        <a href="../index.html#articles" class="nav-link active">Articles</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" data-aos="fade-up">
+      <a class="back-link" href="../index.html#articles">&larr; Back to Articles</a>
+
+      <header class="article-header">
+        <h1 class="article-title">Emotional Intelligence</h1>
+        <div class="article-meta-large">
+          <span>2025-08-19</span>
+          <span>Tags: LO8, Soft Skills</span>
+        </div>
+      </header>
+
+      <article class="article-content">
+        <p><strong>Overview:</strong> Emotional Intelligence (EQ) is the ability to notice emotions (in you and others), manage them, and use that information to guide actions. In teams it shows up as calm problem-solving, empathetic communication, and healthy boundaries.</p>
+
+        <h2>Define — What is Emotional Intelligence?</h2>
+        <p>EQ combines four parts: <strong>self-awareness</strong> (I notice my state), <strong>self-management</strong> (I regulate it), <strong>social awareness</strong> (I read other people and context), and <strong>relationship skills</strong> (I respond constructively). The goal isn’t to avoid emotion but to <em>channel</em> it so work moves forward.</p>
+
+        <h2>Standard rules I follow</h2>
+        <ul>
+          <li><strong>Pause → Name → Choose:</strong> take a breath, label the feeling, then pick a response.</li>
+          <li><strong>Separate facts from stories:</strong> what happened vs. what I’m assuming.</li>
+          <li><strong>Assume positive intent, verify with questions.</strong></li>
+          <li><strong>Listen to understand:</strong> paraphrase, clarify, then respond.</li>
+          <li><strong>Use SBI for feedback:</strong> <em>Situation–Behavior–Impact</em>, then invite their view.</li>
+          <li><strong>Keep boundaries:</strong> say what I can/can’t do and offer alternatives.</li>
+        </ul>
+
+        <h2>Quick self-check table</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Signal I notice</th><th>What it might mean</th><th>Helpful response</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Fast heart rate / tight shoulders</td><td>Stress or defensiveness</td><td>3 deep breaths; ask for 2-minute pause; write facts vs. story</td></tr>
+              <tr><td>Talking over others</td><td>Urgency overriding listening</td><td>Paraphrase their point first; then add my view</td></tr>
+              <tr><td>Silence in meeting</td><td>Unclear safety or ownership</td><td>Invite by name; ask open, low-risk questions</td></tr>
+              <tr><td>Irritated tone in chat</td><td>Hidden blockers</td><td>Move to quick call; clarify expectations and next step</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>My toolkit</h2>
+        <ul>
+          <li><strong>ABC log:</strong> Activating event → Belief → Consequence (spot thinking traps).</li>
+          <li><strong>SBI feedback:</strong> “In <em>stand-up today</em>, when you <em>dismissed the bug</em>, the team <em>stopped raising issues</em>.”</li>
+          <li><strong>Listening loop:</strong> paraphrase → clarify → validate (“I see why this is frustrating”).</li>
+          <li><strong>Trigger plan:</strong> pre-decided script for common stressors (e.g., missed deadlines).</li>
+          <li><strong>Gratitude/recognition:</strong> call out one helpful behavior per week.</li>
+        </ul>
+
+        <h2>Practice scenarios (how I respond)</h2>
+        <ul>
+          <li><strong>Tough feedback:</strong> thank them → ask 1 specific example → agree an experiment for next sprint.</li>
+          <li><strong>Angry stakeholder:</strong> lower voice, reflect emotion (“You’re concerned about…”) → move to facts → propose options.</li>
+          <li><strong>Quiet teammate:</strong> 1-to-1 check-in → ask preferred channel → assign small, visible win.</li>
+        </ul>
+
+        <h2>What I did</h2>
+        <p>Practiced reflection exercises (ABC logs, weekly check-ins) and set up peer feedback loops using the SBI model to measure empathy, listening, and clarity under pressure.</p>
+
+        <h2>Reflection</h2>
+        <p>Active listening reduced defensiveness and sped up decisions. Naming emotions out loud (“I’m a bit rushed; let me slow down”) immediately improved the tone of discussions.</p>
+
+        <h2>What I learned in this lecture</h2>
+        <ul>
+          <li>EQ is a trainable skill: small habits (breathing, paraphrasing) create big effects.</li>
+          <li>Stating boundaries respectfully prevents resentment later.</li>
+          <li>Feedback lands best when it’s specific, timely, and tied to impact.</li>
+        </ul>
+
+        <h2>Next steps</h2>
+        <ul>
+          <li>Schedule peer feedback sessions every two weeks (15 minutes, SBI format).</li>
+          <li>Keep a 5-line daily log: mood, trigger, action, result, one tweak for tomorrow.</li>
+          <li>Create “heat-map” of meetings that need clearer boundaries or agendas.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> Sudharaka Lakshan</div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.AOS) AOS.init({ duration: 700, once: true });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>

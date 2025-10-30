@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sudharaka Lakshan • Professional Skills Portfolio</title>
+  <meta name="description" content="Home • About Me • 12 Articles with dates & links." />
+
+  <!-- Fonts & Icons (external) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.7.0/fonts/remixicon.css" rel="stylesheet">
+
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    /* ===============================
+       THEME TOKENS / RESET
+       =============================== */
+    :root{
+      --bg:#0c0b10;
+      --text:#efeff5;
+      --muted:#b6b3c7;
+
+      --primary:#7c5cff;     /* purple */
+      --primary-2:#a68cff;   /* lighter purple */
+      --accent:#25d0a6;      /* mint */
+
+      --outline:#2a2740;
+      --ring:rgba(124,92,255,.35);
+
+      --shadow:
+        0 0 0 1px rgba(255,255,255,.04),
+        0 20px 60px rgba(0,0,0,.6);
+
+      --radius:18px;
+
+      /* Uniform tile height for About details */
+      --detail-h: 70px;
+    }
+
+    *{ box-sizing: border-box }
+    html, body { height: 100% }
+    body{
+      margin:0;
+      font-family:"Inter", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol", sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      letter-spacing:.2px;
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      text-rendering:optimizeLegibility;
+    }
+
+    /* Fallback if AOS fails to load (prevents blank page on slow CDN) */
+    body:not(.aos-enabled) [data-aos]{ opacity:1!important; transform:none!important }
+
+    img{ max-width:100%; display:block }
+    a{ color:inherit; text-decoration:none }
+    .container{ width:min(1150px,92vw); margin:0 auto; position:relative; z-index:2 }
+
+    /* ===============================
+       GLOBAL FX: BACKDROP + PROGRESS
+       =============================== */
+    /* Site-wide animated background */
+    #bgAnim{
+      position:fixed; inset:0; width:100%; height:100%;
+      pointer-events:none; z-index:0;
+    }
+
+    /* Scroll progress bar */
+    #progress{
+      position:fixed; top:0; left:0; height:3px; width:0; z-index:1100;
+      background:linear-gradient(90deg, var(--primary), var(--accent));
+      box-shadow:0 0 12px rgba(124,92,255,.6)
+    }
+
+    /* ===============================
+       NAV
+       =============================== */
+    .nav{
+      position:sticky; top:0; z-index:1000;
+      backdrop-filter:blur(10px);
+      background:linear-gradient(180deg, rgba(15,14,22,.65), rgba(15,14,22,.35));
+      border-bottom:1px solid var(--outline);
+    }
+    .nav .row{
+      display:flex; align-items:center; justify-content:space-between; padding:14px 0
+    }
+    .brand{ display:flex; align-items:center; gap:10px; font-weight:800 }
+    .brand .logo{
+      width:34px; height:34px; display:grid; place-items:center; border-radius:10px;
+      background:conic-gradient(from 210deg, var(--primary), var(--primary-2), var(--accent), var(--primary));
+      color:#0b0820;
+      box-shadow:0 6px 18px rgba(124,92,255,.28) inset;
+    }
+    .nav ul{ display:flex; gap:10px; list-style:none; margin:0; padding:0 }
+    .nav a{
+      position:relative; padding:10px 14px; border-radius:12px;
+      color:var(--muted); font-weight:600; border:1px solid transparent
+    }
+    .nav a:hover,.nav a.active{
+      color:#fff; background:rgba(124,92,255,.18);
+      border-color:rgba(124,92,255,.4);
+      box-shadow:0 6px 24px rgba(124,92,255,.18)
+    }
+    .nav a::after{
+      content:""; position:absolute; left:12px; right:12px; bottom:6px; height:2px; border-radius:2px;
+      background:linear-gradient(90deg,var(--primary),var(--accent));
+      transform:scaleX(0); transform-origin:left; transition:transform .25s
+    }
+    .nav a:hover::after,.nav a.active::after{ transform:scaleX(1) }
+
+    /* ===============================
+       SECTION SCAFFOLD
+       =============================== */
+    section{ padding:76px 0; position:relative; z-index:2 }
+    .section-head{
+      display:flex; align-items:end; justify-content:space-between; gap:18px; margin-bottom:26px
+    }
+    .section-head h2{
+      margin:0; font-weight:800; letter-spacing:.4px; line-height:1.1; font-size:clamp(22px,3.2vw,34px)
+    }
+    .section-head p{ margin:4px 0 0; color:var(--muted) }
+
+    .card{
+      position:relative;
+      background:linear-gradient(180deg, #161422, #12101a);
+      border:1px solid var(--outline);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    /* animated gradient border on hover */
+    .card::after{
+      content:""; position:absolute; inset:0; border-radius:inherit; padding:1px;
+      background:linear-gradient(120deg, rgba(124,92,255,.35), rgba(37,208,166,.25));
+      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor; mask-composite:exclude;
+      opacity:0; transition:opacity .2s; pointer-events:none
+    }
+    .card:hover::after{ opacity:1 }
+
+    /* ===============================
+       HERO
+       =============================== */
+    .hero{ padding:96px 0 72px }
+    .hero-grid{
+      display:grid; grid-template-columns:1.25fr .9fr; gap:36px; align-items:center
+    }
+    .tag{
+      position:relative; display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border-radius:999px;
+      background:rgba(124,92,255,.15); border:1px solid rgba(124,92,255,.35);
+      color:#efeaff; font-weight:700; letter-spacing:.3px
+    }
+    .tag::before{
+      content:""; width:8px; height:8px; border-radius:50%; background:#e8f5c7;
+      box-shadow:0 0 0 0 rgba(124,92,255,.55);
+      margin-right:6px; animation:pulse 2.8s ease-out infinite
+    }
+    @keyframes pulse{
+      0%{box-shadow:0 0 0 0 rgba(124,92,255,.55)}
+      70%{box-shadow:0 0 0 12px rgba(124,92,255,0)}
+      100%{box-shadow:0 0 0 0 rgba(124,92,255,0)}
+    }
+    .tag i{ font-size:16px }
+    .hero h1{
+      font-size:clamp(34px,5vw,56px); line-height:1.05; margin:18px 0 10px; font-weight:800;
+      text-shadow:0 8px 40px rgba(124,92,255,.25)
+    }
+    .hero p{ color:var(--muted); font-size:clamp(15px,1.4vw,18px) }
+    .cta{ display:flex; gap:14px; margin-top:22px }
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:14px;
+      border:1px solid var(--outline); font-weight:700; background:linear-gradient(180deg,#1a1824,#13111b); transition:.15s;
+    }
+    .btn:hover{ transform:translateY(-2px); box-shadow:0 10px 28px rgba(0,0,0,.5) }
+    /* shimmering gradient on primary buttons */
+    .btn.primary{
+      border-color:rgba(124,92,255,.45);
+      background:linear-gradient(90deg, rgba(124,92,255,.30), rgba(166,140,255,.18), rgba(37,208,166,.30));
+      background-size:200% 100%;
+      animation:gradientShift 8s ease infinite
+    }
+    @keyframes gradientShift{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+    /* decorative hero art floats gently */
+    .hero .card[aria-hidden="true"]{ height:300px; animation:floaty 7s ease-in-out infinite }
+    @keyframes floaty{
+      0%{transform:translateY(0)}
+      50%{transform:translateY(-10px)}
+      100%{transform:translateY(0)}
+    }
+
+    /* ===============================
+       ABOUT
+       =============================== */
+    #about{ padding-top:56px; padding-bottom:56px }
+    .about-grid{
+      display:grid; grid-template-columns:minmax(0,520px) minmax(0,1fr);
+      gap:20px; align-items:stretch
+    }
+    .about-grid > .card{ height:100%; display:flex; flex-direction:column }
+
+    .profile .photo{ height:340px; overflow:hidden; border-bottom:1px solid var(--outline) }
+    .profile .photo img{ width:100%; height:100%; object-fit:cover }
+    .profile .info{ padding:16px }
+    .profile .name{ margin:0 0 10px; font-weight:800; font-size:20px }
+
+    /* --- UNIFORM DETAIL TILES --- */
+    .detail-list{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr)); /* 2 columns desktop */
+      gap:14px;
+
+      /* magic line enforcing exact same tile height */
+      grid-auto-rows: var(--detail-h);
+      align-items: stretch;
+    }
+    /* support both <div.detail> and <a.detail> */
+    .detail, a.detail{
+      display:grid;
+      grid-template-columns: 28px 1fr; /* icon | text */
+      align-items:center;
+      height:100%;                     /* fill the grid row */
+      padding:12px 14px;
+
+      border:1px dashed rgba(124,92,255,.35);
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(124,92,255,.08), rgba(124,92,255,.04));
+
+      text-decoration:none;
+      transition:border-color .18s, background .18s, transform .18s, box-shadow .18s;
+    }
+    .detail:hover{
+      border-color:rgba(124,92,255,.55);
+      background:rgba(124,92,255,.12);
+      transform:translateY(-1px);
+      box-shadow:0 12px 26px rgba(124,92,255,.20);
+    }
+    .detail i{
+      font-size:18px;
+      width:28px; height:28px; display:grid; place-items:center;
+      color:#e7dcff;
+      filter:drop-shadow(0 1px 6px rgba(124,92,255,.35));
+    }
+    .detail span{
+      display:block; line-height:1.35;
+      overflow:hidden; text-overflow:ellipsis;
+      white-space:normal; /* allow wrapping but keep height constant */
+      word-break:break-word;
+    }
+    /* tweak long text to use two lines max without growing the tile */
+    .detail span{
+      display:-webkit-box;
+      -webkit-line-clamp:2;
+      -webkit-box-orient:vertical;
+    }
+
+    .about .bio{ padding:20px; display:flex; flex-direction:column; gap:14px; flex:1 }
+    .about .bio h3{ margin:0 0 6px }
+    .about .bio p{ margin:0 }
+    .about .bio p + p{ margin-top:10px }
+
+    /* ===============================
+       ARTICLES
+       =============================== */
+    .grid{ display:grid; grid-template-columns:repeat(12,1fr); gap:18px }
+    .col-4{ grid-column:span 4 }
+
+    .article{
+      display:flex; flex-direction:column; overflow:hidden;
+      transition:.18s transform, .18s box-shadow, .18s border-color;
+    }
+    .article:hover{
+      transform:translateY(-4px);
+      border-color:rgba(124,92,255,.45);
+      box-shadow:0 18px 60px rgba(124,92,255,.18)
+    }
+    .thumb{ aspect-ratio:16/10; position:relative; overflow:hidden; border-bottom:1px solid var(--outline) }
+    .thumb img{
+      width:100%; height:100%; object-fit:cover;
+      transform:scale(1.02); filter:saturate(1.1) contrast(1.05);
+      transition:transform .6s ease
+    }
+    .article:hover .thumb img{ transform:scale(1.08) }
+    .article .body{ padding:16px }
+    .kicker{
+      display:flex; align-items:center; gap:8px; color:#bfb8e8; font-size:12px; font-weight:700; letter-spacing:.2px
+    }
+    .article h3{ margin:8px 0 6px; font-size:clamp(16px,1.8vw,20px) }
+    .article p{ margin:0; color:#cfcbe6 }
+    .readmore{
+      margin:14px 0 6px; display:inline-flex; align-items:center; gap:10px; font-weight:800;
+      padding:10px 12px; border-radius:12px; border:1px solid rgba(124,92,255,.45);
+      background:linear-gradient(180deg, rgba(124,92,255,.14), rgba(124,92,255,.08));
+      box-shadow:0 10px 26px rgba(124,92,255,.24)
+    }
+    .readmore:hover{
+      box-shadow:0 16px 42px rgba(124,92,255,.32);
+      transform:translateY(-1px)
+    }
+
+    /* ===============================
+       FOOTER + UTILITIES
+       =============================== */
+    footer{ padding:50px 0 70px; color:#cfcbe6; text-align:center }
+    .small{ color:var(--muted); font-size:13px }
+
+    /* Scroll-to-top */
+    .to-top{
+      position:fixed; right:18px; bottom:18px; z-index:999; width:46px; height:46px; display:grid; place-items:center; border-radius:14px;
+      border:1px solid rgba(124,92,255,.45);
+      background:linear-gradient(180deg, rgba(124,92,255,.18), rgba(124,92,255,.10));
+      box-shadow:0 10px 24px rgba(124,92,255,.25);
+      opacity:0; pointer-events:none; transform:translateY(12px); transition:all .2s ease
+    }
+    .to-top.show{ opacity:1; pointer-events:auto; transform:translateY(0) }
+
+    /* Custom cursor */
+    .cursor{
+      position:fixed; left:0; top:0; width:14px; height:14px; border-radius:50%;
+      pointer-events:none; z-index:2000; mix-blend-mode:difference; background:#fff; transform:translate(-50%,-50%)
+    }
+    .cursor-ring{
+      position:fixed; left:0; top:0; width:36px; height:36px; border-radius:50%;
+      pointer-events:none; z-index:1999; border:2px solid var(--ring);
+      transform:translate(-50%,-50%);
+      transition:width .15s ease, height .15s ease, border-color .15s ease;
+      box-shadow:0 0 40px 8px rgba(124,92,255,.15) inset
+    }
+    .cursor-ring.active{ width:60px; height:60px; border-color:rgba(124,92,255,.8) }
+    @media (pointer:fine){ html,body,a,button,.btn,.readmore,.article{ cursor:none!important } }
+
+    /* ===============================
+       RESPONSIVE
+       =============================== */
+    @media(max-width:1100px){
+      .hero-grid{ grid-template-columns:1.15fr .85fr }
+    }
+    @media(max-width:990px){
+      .col-4{ grid-column:span 6 }
+      .about-grid{ grid-template-columns:1fr }
+      .hero-grid{ grid-template-columns:1fr }
+      .profile .photo{ height:300px }
+    }
+    @media(max-width:620px){
+      .col-4{ grid-column:span 12 }
+      .detail-list{ grid-template-columns:1fr } /* single column mobile */
+      .profile .photo{ height:260px }
+      .hero{ padding-top:78px }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Progress bar -->
+  <div id="progress"></div>
+
+  <!-- Animated background -->
+  <canvas id="bgAnim"></canvas>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="top">
+    <div class="container row">
+      <div class="brand">
+        <span class="logo"><i class="ri-rocket-2-fill"></i></span>
+        <span>Sudharaka&nbsp;Lakshan</span>
+      </div>
+      <ul>
+        <li><a class="active" href="#home"><i class="ri-home-5-line"></i> Home</a></li>
+        <li><a href="#about"><i class="ri-user-3-line"></i> About</a></li>
+        <li><a href="#articles"><i class="ri-article-line"></i> Articles</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <div class="container hero-grid">
+      <div data-aos="fade-up">
+        <span class="tag"><i class="ri-sparkling-2-line"></i> Professional Skills Portfolio</span>
+        <h1>Designing, Building & Reflecting — one skill at a time.</h1>
+        <p>I’m a Software Engineering undergraduate. This site collects my Professional Skills work:
+           articles and reflections covering communication, teamwork, writing, and more.</p>
+        <div class="cta">
+          <a class="btn primary" href="#articles"><i class="ri-book-open-line"></i> Browse 12 Articles</a>
+          <a class="btn" href="#about"><i class="ri-user-voice-line"></i> About Me</a>
+        </div>
+      </div>
+
+      <!-- Decorative hero art; floats gently -->
+      <div class="card" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>About</h2>
+          <p>Profile and learning focus within the Professional Skills module.</p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <!-- Profile + details -->
+        <div class="card profile" data-aos="fade-right">
+          <div class="photo">
+            <img src="assets/sudimage.jpg" alt="Profile photo of Sudharaka Lakshan Thilakasiri">
+          </div>
+          <div class="info">
+            <h3 class="name">Sudharaka Lakshan Thilakasiri</h3>
+
+            <!-- UNIFORM DETAIL TILES -->
+            <div class="detail-list">
+              <div class="detail">
+                <i class="ri-graduation-cap-line"></i>
+                <span>Second Year Student – SLIIT City University</span>
+              </div>
+
+              <div class="detail">
+                <i class="ri-numbers-line"></i>
+                <span>Student No: SA23627932</span>
+              </div>
+
+              <div class="detail">
+                <i class="ri-building-2-line"></i>
+                <span>Lecture Module: Professional Skills</span>
+              </div>
+
+              <a class="detail" href="https://github.com/sudharaka2010" target="_blank" rel="noopener">
+                <i class="ri-github-fill"></i>
+                <span>Github</span>
+              </a>
+
+              <a class="detail" href="https://www.linkedin.com/in/sudharaka-thilakasiri-229575199/" target="_blank" rel="noopener">
+                <i class="ri-linkedin-box-fill"></i>
+                <span>LinkedIn</span>
+              </a>
+
+              <a class="detail" href="mailto:Sudharaka.lakshan@outlook.com">
+                <i class="ri-mail-line"></i>
+                <span>Sudharaka.lakshan@outlook.com</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bio -->
+        <div class="card about" data-aos="fade-left">
+          <div class="bio">
+            <h3>Hello! 👋</h3>
+            <p>I’m a Computer Science & Software Engineering undergraduate at SLIIT City University, currently in my second year. Alongside my academic journey, I manage <strong>Web & Dec Company</strong>, where I experiment with web development and programming projects.</p>
+            <p>Through the <strong>Professional Skills module</strong>, I’m strengthening: clear communication, team leadership, research writing, professional etiquette, CV & portfolio preparation, interview practice, negotiation, and responsible use of AI tools.</p>
+            <p>These skills help me become a well-rounded professional — confident in teamwork and workplace interactions. Scroll down to read 12 short reflections linked to each theme.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTICLES (12) -->
+  <section id="articles">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Articles</h2>
+          <p>Brief preview with image, date, and “Read more”.</p>
+        </div>
+        <a class="btn" href="#top"><i class="ri-arrow-up-line"></i> Back to top</a>
+      </div>
+
+      <div class="grid">
+        <!-- 1 -->
+        <article class="card article col-4" data-aos="fade-up">
+          <a class="thumb" href="article/article-introduction.html">
+            <img alt="Introduction" src="assets/Introduction.png"/>
+          </a>
+          <div class="body">
+            <div class="kicker"><i class="ri-time-line"></i> 2024-06-03</div>
+            <h3>Introduction</h3>
+            <p>Kick-off to the module and expectations for reflective practice.</p>
+            <a class="readmore" href="article/article-introduction.html"><i class="ri-external-link-line"></i> Read more</a>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="card article col-4" data-aos="fade-up" data-aos-delay="50">
+          <a class="thumb" href="article/article-cv-writing.html">
+            <img alt="CV Writing" src="assets/sudharaka_cv_1prev.png"/>
+          </a>
+          <div class="body">
+            <div class="kicker"><i class="ri-time-line"></i> 2024-06-17</div>
+            <h3>CV Writing</h3>
+            <p>Structure, impact verbs, and quantifiable wins for modern CVs.</p>
+            <a class="readmore" href="article/article-cv-writing.html"><i class="ri-external-link-line"></i> Read more</a>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="card article col-4" data-aos="fade-up" data-aos-delay="100">
+          <a class="thumb" href="article/article-portfolio-writing.html">
+            <img alt="Portfolio Writing" src="https://images.unsplash.com/photo-1472289065668-ce650ac443d2?q=80&w=1200&auto=format&fit=crop"/>
+          </a>
+          <div class="body">
+            <div class="kicker"><i class="ri-time-line"></i> 2024-06-24</div>
+            <h3>Portfolio Writing</h3>
+            <p>Show process and evidence — not only outcomes.</p>
+            <a class="readmore" href="article/article-portfolio-writing.html"><i class="ri-external-link-line"></i> Read more</a>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="card article col-4" data-aos="fade-up">
+          <a class="thumb" href="article/article-leadership.html">
+            <img alt="Leadership" src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=1200&auto=format&fit=crop"/>
+          </a>
+          <div class="body">
+            <div class="kicker"><i class="ri-time-line"></i> 2024-07-01</div>
+            <h3>Team Leadership Skills</h3>
+            <p>Delegation, decisions, and feedback loops for small teams.</p>
+            <a class="readmore" href="article/article-leadership.html"><i class="ri-external-link-line"></i> Read more</a>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="card article col-4" data-aos="fade-up" data-aos-delay="50">
+          <a class="thumb" href="article/article-ai-tools.html">
+            <img alt="AI Tools" src="assets/aitool.png"/>
+          </a>
+          <div class="body">
+            <div class="kicker"><i class="ri-time-line"></i> 2024-07-08</div>
+            <h3>Student Capabilities & Generative AI Tools</h3>
+            <p>Use AI responsibly to accelerate learning with integrity.</p>
+            <a class="readmore" href="article/article-ai-tools.html"><i class="ri-external-link-line"></i> Read more</a>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="card article col-4" data-aos="fade-up" data-aos-delay="100">
+          <a class="thumb" href="article/article-research-writing.html">
+            <img alt="Research Writing" src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1200&auto=format&fit=crop"/>
+          </a>
+          <div class="body">
+            <div class="kicker"><i class="ri-time-line"></i> 2024-07-22</div>
+            <h3>Research Writing</h3>
+            <p>From research questions to citations — clarity and rigor.</p>
+            <a class="readmore" href="article/article-research-writing.html"><i class="ri-external-link-line"></i> Read more</a>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article class="card article col-4" data-aos="fade-up">
+          <a class="thumb" href="article/article-food-festival.html">
+            <img alt="Food Festival" src="assets/kahutz.png"/>
+          </a>
+          <div class="body">
+            <div class="kicker"><i class="ri-time-line"></i> 2024-07-29</div>
+            <h3>Food Festival</h3>
+            <p>Teamwork and logistics in a student-run event.</p>
+            <a class="readmore" href="article/article-food-festival.html"><i class="ri-external-link-line"></i> Read more</a>
+          </div>
+        </article>
+
+        <!-- 8 -->
+        <article class="card article col-4" data-aos="fade-up" data-aos-delay="50">
+          <a class="thumb" href="article/article-job-interview.html">
+            <img alt="Job Interview" src="https://images.unsplash.com/photo-1519377345644-937ef9754740?q=80&w=1200&auto=format&fit=crop"/>
+          </a>
+          <div class="body">
+            <div class="kicker"><i class="ri-time-line"></i> 2024-08-05</div>
+            <h3>Job Interview</h3>
+            <p>STAR answers, body language, and memorable follow-ups.</p>
+            <a class="readmore" href="article/article-job-interview.html"><i class="ri-external-link-line"></i> Read more</a>
+          </div>
+        </article>
+
+        <!-- 9 -->
+        <article class="card article col-4" data-aos="fade-up" data-aos-delay="100">
+          <a class="thumb" href="article/article-etiquette.html">
+            <img alt="Telephone / Email" src="assets/telephone-etiquette.png"/>
+          </a>
+          <div class="body">
+            <div class="kicker"><i class="ri-time-line"></i> 2024-08-12</div>
+            <h3>Telephone Etiquettes / Email</h3>
+            <p>Tone, clarity, and structure for professional comms.</p>
+            <a class="readmore" href="article/article-etiquette.html"><i class="ri-external-link-line"></i> Read more</a>
+          </div>
+        </article>
+
+        <!-- 10 -->
+        <article class="card article col-4" data-aos="fade-up">
+          <a class="thumb" href="article/article-emotional-intelligence.html">
+            <img alt="Emotional Intelligence" src="assets/Emotional-Intelligence.webp"/>
+          </a>
+          <div class="body">
+            <div class="kicker"><i class="ri-time-line"></i> 2024-08-19</div>
+            <h3>Emotional Intelligence</h3>
+            <p>Self-awareness and empathy for stronger teams.</p>
+            <a class="readmore" href="article/article-emotional-intelligence.html"><i class="ri-external-link-line"></i> Read more</a>
+          </div>
+        </article>
+
+        <!-- 11 -->
+        <article class="card article col-4" data-aos="fade-up" data-aos-delay="50">
+          <a class="thumb" href="article/article-dining-etiquette.html">
+            <img alt="Dining Etiquettes" src="assets/dining.jpg"/>
+          </a>
+          <div class="body">
+            <div class="kicker"><i class="ri-time-line"></i> 2024-08-26</div>
+            <h3>Dining Etiquettes</h3>
+            <p>Table manners & cross-cultural awareness.</p>
+            <a class="readmore" href="article/article-dining-etiquette.html"><i class="ri-external-link-line"></i> Read more</a>
+          </div>
+        </article>
+
+        <!-- 12 -->
+        <article class="card article col-4" data-aos="fade-up" data-aos-delay="100">
+          <a class="thumb" href="article/article-negotiation.html">
+            <img alt="Negotiation Skills" src="assets/negotiation-skills.png"/>
+          </a>
+          <div class="body">
+            <div class="kicker"><i class="ri-time-line"></i> 2024-09-02</div>
+            <h3>Negotiation Skills</h3>
+            <p>Interests vs positions, BATNA, win-win agreements.</p>
+            <a class="readmore" href="article/article-negotiation.html"><i class="ri-external-link-line"></i> Read more</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="container">
+    <p>© <span id="year"></span> Sudharaka Lakshan.</p>
+    <div class="small">Modern purple theme • Animated background • AOS scroll animations.</div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <a class="to-top" id="toTop" href="#top" aria-label="Back to top"><i class="ri-arrow-up-line"></i></a>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    /* ===============================
+       UTIL: YEAR
+       =============================== */
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ===============================
+       AOS (with safe flag)
+       =============================== */
+    if (window.AOS) {
+      document.body.classList.add('aos-enabled');
+      AOS.init({ duration:700, once:true, offset:80 });
+    }
+
+    /* ===============================
+       NAV: SCROLL SPY
+       =============================== */
+    const sections = ["home","about","articles"].map(id => document.getElementById(id));
+    const navLinks = [...document.querySelectorAll(".nav a")];
+
+    function spy(){
+      const y = window.scrollY + 120;
+      let cur = "home";
+      for (const s of sections){ if (y >= s.offsetTop) cur = s.id; }
+      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#"+cur));
+    }
+    addEventListener("scroll", spy); spy();
+
+    /* ===============================
+       PROGRESS BAR + TO-TOP
+       =============================== */
+    const toTop = document.getElementById('toTop');
+    const progress = document.getElementById('progress');
+
+    function onScroll(){
+      const h = document.documentElement.scrollHeight - innerHeight;
+      progress.style.width = (scrollY / h * 100) + '%';
+      if (scrollY > 500) toTop.classList.add('show'); else toTop.classList.remove('show');
+    }
+    addEventListener('scroll', onScroll); onScroll();
+
+    /* ===============================
+       CUSTOM CURSOR
+       =============================== */
+    const cur = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+
+    let mx=0,my=0, tx=0,ty=0;
+    function loop(){
+      tx += (mx - tx) * 0.18;
+      ty += (my - ty) * 0.18;
+      ring.style.left = tx + "px"; ring.style.top = ty + "px";
+      cur.style.left = mx + "px";  cur.style.top = my + "px";
+      requestAnimationFrame(loop);
+    }
+    addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    addEventListener('mouseover', e => {
+      if (e.target.closest("a,button,.btn,.readmore,.article")) ring.classList.add('active');
+    });
+    addEventListener('mouseout', e => {
+      if (e.target.closest("a,button,.btn,.readmore,.article")) ring.classList.remove('active');
+    });
+    loop();
+    if (matchMedia("(pointer:coarse)").matches){
+      cur.style.display="none"; ring.style.display="none";
+    }
+
+    /* ===============================
+       ANIMATED BACKGROUND BLOBS
+       (theme: purple/mint)
+       =============================== */
+    const c  = document.getElementById("bgAnim");
+    const ctx = c.getContext("2d");
+    let W, H, blobs=[];
+
+    function size(){
+      W = c.width  = innerWidth;
+      H = c.height = innerHeight;
+    }
+    addEventListener("resize", size); size();
+
+    function Blob(x,y,r,color){
+      this.x=x; this.y=y; this.r=r; this.c=color;
+      this.dx=(Math.random()*2-1)*0.35;
+      this.dy=(Math.random()*2-1)*0.35;
+    }
+    Blob.prototype.draw = function(){
+      const g=ctx.createRadialGradient(this.x,this.y,this.r*0.2, this.x,this.y,this.r);
+      g.addColorStop(0,this.c);
+      g.addColorStop(1,"transparent");
+      ctx.fillStyle=g;
+      ctx.beginPath();
+      ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+      ctx.fill();
+    }
+    Blob.prototype.update = function(){
+      this.x+=this.dx; this.y+=this.dy;
+      if(this.x<this.r || this.x>W-this.r) this.dx*=-1;
+      if(this.y<this.r || this.y>H-this.r) this.dy*=-1;
+      this.draw();
+    }
+
+    function init(){
+      blobs=[
+        new Blob(W*0.25,H*0.25,300,"rgba(124,92,255,0.42)"),
+        new Blob(W*0.65,H*0.65,280,"rgba(37,208,166,0.36)"),
+        new Blob(W*0.85,H*0.25,340,"rgba(166,140,255,0.30)")
+      ];
+    }
+    function animateBg(){
+      ctx.clearRect(0,0,W,H);
+      blobs.forEach(b=>b.update());
+      requestAnimationFrame(animateBg);
+    }
+    init(); animateBg();
+  </script>
+</body>
+</html>

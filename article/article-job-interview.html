@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Job Interview — Sudharaka Lakshan</title>
+  <meta name="description" content="Interview formats, STAR method, answer frameworks, and checklists with metrics-focused examples." />
+
+  <!-- Inter font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg:#0b0c12;
+      --text:#eef0f6;
+      --muted:#b6bdd2;
+      --line:#232636;
+      --chip:#1a1d29;
+      --radius:16px;
+      --radius-sm:12px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --container:1100px;
+      --accent:#7c5cff;
+      --accent-2:#25d0a6;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;
+      line-height:1.6;color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 8% -10%, rgba(124,92,255,.12), transparent 60%),
+        radial-gradient(900px 500px at 92% 8%, rgba(37,208,166,.10), transparent 55%),
+        linear-gradient(180deg,#0a0b11,#0c0d14 35%,#0a0b11 100%);
+      background-attachment:fixed;
+    }
+    a{color:var(--text);text-decoration:none}
+    .container{max-width:var(--container);margin:auto;padding:24px}
+    .section{padding:88px 0 56px}
+
+    /* Nav */
+    .nav{
+      position:sticky;top:0;z-index:10;
+      backdrop-filter:blur(10px);
+      background:rgba(11,12,18,.85);
+      border-bottom:1px solid var(--line);
+    }
+    .nav .inner{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:800}
+    .brand .logo{
+      display:grid;place-items:center;width:28px;height:28px;border-radius:8px;
+      background:linear-gradient(135deg,var(--accent),#5a46f8);color:#fff;box-shadow:var(--shadow)
+    }
+    .nav-links{display:flex;gap:10px}
+    .nav-link{padding:.5rem .8rem;border-radius:999px;color:var(--muted)}
+    .nav-link.active,.nav-link:hover{background:var(--chip);color:var(--text)}
+
+    /* Article shell */
+    .back-link{display:inline-block;margin-bottom:1rem;color:var(--muted)}
+    .article-header{
+      margin-bottom:20px;padding:20px;border-radius:var(--radius);
+      background:linear-gradient(180deg,rgba(124,92,255,.1),rgba(28,31,44,.35));
+      border:1px solid var(--line)
+    }
+    .article-title{margin:0;font-size:clamp(28px,3vw,38px)}
+    .article-meta-large{display:flex;gap:10px;color:var(--muted);font-size:.9rem}
+
+    .card{
+      background:#0f1120;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)
+    }
+    .article-content{padding:26px}
+    .article-content h2{margin-top:28px;margin-bottom:12px;font-size:1.3rem}
+    .article-content p{color:#dfe3f4}
+    ul{padding-left:1.2rem}
+    li{margin:.35rem 0}
+
+    /* Pills / chips */
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{padding:.35rem .65rem;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--muted);font-size:.85rem}
+
+    /* Tables */
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:var(--radius-sm);background:#0f1220;margin:1rem 0}
+    table{width:100%;border-collapse:collapse;min-width:680px}
+    th,td{padding:12px 14px;border-bottom:1px solid #1f2232;vertical-align:top}
+    thead th{background:#111526;color:#cfd6ea;text-align:left}
+    tbody tr:last-child td{border-bottom:none}
+    tbody tr:hover td{background:#0f1423}
+
+    /* Callouts */
+    .callout{border-left:4px solid var(--accent-2);background:#0e1322;border:1px solid var(--line);padding:14px;border-radius:12px}
+
+    .footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);text-align:center}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container inner">
+      <a href="../index.html" class="brand">
+        <span class="logo"></span><span>Professional Skills</span>
+      </a>
+      <nav class="nav-links" role="navigation">
+        <a href="../index.html#home" class="nav-link">Home</a>
+        <a href="../index.html#articles" class="nav-link active">Articles</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" data-aos="fade-up">
+      <a class="back-link" href="../index.html#articles">&larr; Back to Articles</a>
+
+      <header class="article-header card">
+        <h1 class="article-title">Job Interview</h1>
+        <div class="article-meta-large">
+          <span>2025-08-05</span>
+          <span>Tags: LO3, Interview</span>
+          <span class="chip">7–9 min read</span>
+        </div>
+      </header>
+
+      <article class="card article-content">
+        <p><strong>Overview:</strong> Strong interviews show <em>evidence</em>, not guesses. I built a bank of concise STAR stories, practiced delivery and body language, and learned to connect my results to the role, product, and team priorities.</p>
+
+        <h2>Define — What does a job interview represent?</h2>
+        <p>An interview is a short, formal assessment of <strong>fit</strong>: can you do the work, will you enjoy it, and can the team rely on you? Your job is to map <em>their needs</em> to <em>your evidence</em>—clearly, confidently, and honestly.</p>
+
+        <h2>Interview formats (what to expect)</h2>
+        <div class="chips" aria-label="interview formats">
+          <span class="chip">Recruiter/HR screen (10–20m)</span>
+          <span class="chip">Hiring manager (30–45m)</span>
+          <span class="chip">Technical/task</span>
+          <span class="chip">Panel/loop</span>
+          <span class="chip">Culture/values</span>
+          <span class="chip">Offer & negotiation</span>
+        </div>
+
+        <h2>Answer frameworks (how I respond)</h2>
+        <ul>
+          <li><strong>STAR</strong> — <em>Situation</em> → <em>Task</em> → <em>Action</em> → <em>Result</em> (with a metric).</li>
+          <li><strong>SOAR</strong> — <em>Situation</em> → <em>Obstacle</em> → <em>Action</em> → <em>Result</em> (good for pressure/conflict).</li>
+          <li><strong>Pitch 60s</strong> — who I am → 2–3 skills matching JD → why this team/product.</li>
+        </ul>
+        <div class="callout">
+          Tip: lead with the <strong>Result</strong> in one sentence, then quickly explain Actions and trade-offs.
+        </div>
+
+        <h2>Standard rules</h2>
+        <ul>
+          <li><strong>Research:</strong> role, product, users, tech stack, competitors, recent news.</li>
+          <li><strong>Structure:</strong> answer with STAR/SOAR and finish with impact (numbers, speed, quality, cost).</li>
+          <li><strong>Body language:</strong> sit tall, steady pace, natural gestures, eye contact/camera.</li>
+          <li><strong>Listen first:</strong> clarify multi-part questions; pause, then answer.</li>
+          <li><strong>Evidence:</strong> links, screenshots, small code snippets when appropriate.</li>
+          <li><strong>Questions back:</strong> success criteria, roadmap, team workflow, onboarding.</li>
+          <li><strong>Close well:</strong> 20-second summary of fit + enthusiasm for next steps.</li>
+        </ul>
+
+        <h2>My preparation</h2>
+        <ul>
+          <li>Role-specific intro: background → key skills → why this role/team.</li>
+          <li>Bank of 6–8 STAR/SOAR stories spanning leadership, conflict, ownership, failure/learning, measurable impact, and teamwork.</li>
+          <li>Weekly mock interviews with timed answers; recorded sessions to fix pace and filler words.</li>
+          <li>90-second portfolio walkthrough (problem → solution → result; 1 project, 1 diagram, 1 metric).</li>
+        </ul>
+
+        <h2>STAR story bank (snapshot)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Story</th><th>Skill shown</th><th>Result / metric</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>RB Stores UI refactor</td>
+                <td>Frontend ownership, teamwork</td>
+                <td>Cut checkout defects by <strong>38%</strong>; code review time improved from 2d → <strong>10h</strong></td>
+              </tr>
+              <tr>
+                <td>Great Outdoors API issue</td>
+                <td>Debugging, stakeholder comms</td>
+                <td>Fixed prod bug in <strong>6h</strong>; unblocked demo; added alert + runbook</td>
+              </tr>
+              <tr>
+                <td>Food Festival stall (Khutz)</td>
+                <td>Leadership, ops under pressure</td>
+                <td>Sold <strong>119</strong> items; NPS + comments positive; roles + prep checklists reused</td>
+              </tr>
+              <tr>
+                <td>HR system process map</td>
+                <td>Process improvement</td>
+                <td>Onboarding lead time reduced by <strong>22%</strong>; fewer hand-offs</td>
+              </tr>
+              <tr>
+                <td>Learning setback</td>
+                <td>Growth mindset</td>
+                <td>New study routine; code review rejections down; shipped on time next sprint</td>
+              </tr>
+              <tr>
+                <td>Security fix mini-project</td>
+                <td>Cybersecurity fundamentals</td>
+                <td>Removed risky pattern; documented mitigation; passed internal audit</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Common questions I prepared for</h2>
+        <ul>
+          <li>“Tell me about yourself.” → 60–90s role-focused intro (impact + skills + why this team).</li>
+          <li>“A time you handled conflict / tight deadline / failure.” → STAR with 1 metric.</li>
+          <li>“Favourite project—what was hard?” → architecture or trade-offs; lessons learned.</li>
+          <li>“Why us?” → product, mission, team practices, growth opportunities.</li>
+        </ul>
+
+        <h2>Questions I ask them</h2>
+        <ul>
+          <li>“What does success at 30/60/90 days look like for this role?”</li>
+          <li>“How do you run planning and code review? Any recent change you’re proud of?”</li>
+          <li>“What risks on the roadmap could derail timelines, and how can this role help?”</li>
+        </ul>
+
+        <h2>Before • During • After (checklist)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Phase</th><th>Checklist</th></tr></thead>
+            <tbody>
+              <tr><td>Before</td><td>Research company & team • Read JD keywords • Prepare 6 stories • Test camera/mic • Print notes (success criteria, questions)</td></tr>
+              <tr><td>During</td><td>Breathe • Clarify multi-part questions • Lead with result • Use metrics • Ask 1–2 thoughtful questions • Confirm next steps</td></tr>
+              <tr><td>After</td><td>Send thank-you within 24h • Note what went well / improve • Update story bank • Track applications</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>What I did</h2>
+        <p>Prepared eight stories, practiced weekly mocks, and recorded sessions for feedback. I timed behavioural answers to 60–90s and technical/project answers to 2–3 minutes, closing with a one-sentence fit summary.</p>
+
+        <h2>Reflection</h2>
+        <p>Short, structured answers performed best. Leading with a metric made stories memorable. Recording helped reduce filler words and taught me to pause before multi-part questions.</p>
+
+        <h2>What I learned in this lecture</h2>
+        <ul>
+          <li>Lead with <strong>impact</strong>, then actions and tools.</li>
+          <li>Mirror JD language to signal fit and reduce interviewer effort.</li>
+          <li>Have two follow-up questions ready that show curiosity about doing the work well.</li>
+        </ul>
+
+        <h2>Next steps</h2>
+        <ul>
+          <li>Keep a one-page story sheet (6–8 bullets with metrics) for quick revision.</li>
+          <li>Draft a 30/60/90 plan outline to discuss onboarding impact.</li>
+          <li>Maintain a practice loop: two mocks/month + notes on improvements.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year"></span> Sudharaka Lakshan</div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.AOS) AOS.init({ duration: 700, once: true });
+      document.getElementById('year').textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>

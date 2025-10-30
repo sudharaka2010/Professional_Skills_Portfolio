@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CV — Notes + Two Pages</title>
+  <meta name="description" content="Notes and two-page CV arranged side by side." />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <header class="nav">
+    <a href="../index.html" class="brand"><span>Professional Skills</span></a>
+    <nav class="nav-links" role="navigation">
+      <a href="../index.html#home" class="nav-link">Home</a>
+      <a href="../index.html#articles" class="nav-link active">Articles</a>
+    </nav>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <!-- Back link added here -->
+      <a class="back-link" href="../index.html#articles">&larr; Back to Articles</a>
+
+      <header class="article-header">
+        <h1 class="article-title">CV — Notes & Two-Page View</h1>
+        <div class="article-meta-large">
+          <span class="article-meta">2025-06-17</span>
+          <span class="article-meta">Tags: LO2, Career</span>
+        </div>
+      </header>
+
+      <article class="article-content">
+        <!-- ===== Layout wrapper: left notes + right images ===== -->
+        <div class="cv-structure">
+          <!-- LEFT: notes -->
+          <aside class="cv-notes">
+            <section>
+              <h2>Define — What does a CV represent?</h2>
+              <p>A CV is a short evidence document that proves job fit. It translates experience into results (impact, tools, outcomes) so a reviewer can decide quickly.</p>
+            </section>
+
+            <section>
+              <h2>Standard Rules</h2>
+              <ul>
+                <li>Length: 1 page for students/grads (2 pages only if justified).</li>
+                <li>Layout: clear headings, consistent spacing, one date style.</li>
+                <li>Bullets: <em>verb + task + tool + outcome</em> (use metrics).</li>
+                <li>Keywords: mirror the job ad (skills, tools, verbs).</li>
+                <li>Proof over claims: show impact, avoid vague words.</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>My CV Parts</h2>
+              <ul>
+                <li><strong>Header:</strong> name, title, contact links.</li>
+                <li><strong>Profile:</strong> 2–3 lines targeted to the role.</li>
+                <li><strong>Education:</strong> degree, modules, key project.</li>
+                <li><strong>Experience:</strong> achievements with numbers.</li>
+                <li><strong>Skills:</strong> tech stack & tools grouped.</li>
+                <li><strong>Extras:</strong> projects, awards, GitHub/LinkedIn.</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>What I learned this lecture</h2>
+              <ul>
+                <li>Readers skim first; clarity beats volume.</li>
+                <li>Tailoring each application increases relevance.</li>
+                <li>Quantified bullets communicate value fastest.</li>
+                <li>Consistency (fonts, dates, spacing) = professional look.</li>
+              </ul>
+            </section>
+          </aside>
+
+          <!-- RIGHT: CV pages -->
+          <section class="cv-images">
+            <figure class="cv-page">
+              <div class="cv-box">
+                <img src="../assets/sudharaka_cv_1.png" alt="CV — First page">
+              </div>
+              <figcaption class="cv-caption">First page</figcaption>
+            </figure>
+
+            <figure class="cv-page">
+              <div class="cv-box">
+                <img src="../assets/sudharaka_cv_2.png" alt="CV — Second page">
+              </div>
+              <figcaption class="cv-caption">Second page</figcaption>
+            </figure>
+          </section>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Sudharaka Lakshan</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const y = document.getElementById('year');
+      if (y) y.textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+</html>

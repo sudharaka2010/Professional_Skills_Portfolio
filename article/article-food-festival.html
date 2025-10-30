@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Food Festival — Sudharaka Lakshan</title>
+  <meta name="description" content="Organizing and collaborating in a real-world teamwork event." />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <style>
+    /* ===== keep your look; only alignment/spacing tweaks ===== */
+    .ff-hero{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .ff-frame{border-radius:14px;overflow:hidden;border:1px solid var(--border,#2a2a2a)}
+    .ff-frame img{width:100%;display:block}
+    .ff-caption{opacity:.8;font-size:.92rem;margin:.35rem 0 0;text-align:center}
+
+    .ff-gallery{margin:.75rem 0}
+    .ff-slider{position:relative;border:1px solid var(--border,#2a2a2a);border-radius:12px;overflow:hidden}
+    .ff-track{display:flex;gap:.5rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem}
+    .ff-slide{scroll-snap-align:start;flex:0 0 auto;border-radius:8px;overflow:hidden;border:1px solid var(--border,#2a2a2a)}
+    .ff-slide img{display:block;height:128px;width:auto}
+    .ff-nav{display:flex;justify-content:space-between;padding:.4rem .5rem;gap:.5rem}
+    .ff-btn{padding:.35rem .65rem;border:1px solid var(--border,#2a2a2a);background:transparent;border-radius:.5rem;cursor:pointer;font:inherit}
+
+    /* ===== tight, perfectly aligned cards/tables ===== */
+    .ff-tight .ff-details{
+      display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      align-items:stretch
+    }
+    .ff-tight .ff-card{
+      border:1px solid var(--border,#2a2a2a);border-radius:12px;background:rgba(255,255,255,.02);
+      padding:.9rem;display:flex;flex-direction:column
+    }
+    .ff-tight .ff-card > *:first-child{margin-top:0}
+    .ff-tight .ff-card > *:last-child{margin-bottom:0}
+
+    .ff-tight .ff-card h2{margin:0 0 .5rem;font-size:1.05rem}
+    .ff-tight .ff-card p{margin:.35rem 0;line-height:1.45}
+    .ff-tight .ff-card ul{margin:.2rem 0 .2rem 1.05rem}
+    .ff-tight .ff-card li{margin:.15rem 0}
+
+    .table-wrap{overflow-x:auto}
+    table.ff-table{width:100%;border-collapse:collapse;table-layout:fixed}
+    table.ff-table th, table.ff-table td{
+      padding:.45rem .55rem;vertical-align:top;border-bottom:1px solid var(--border,#2a2a2a)
+    }
+    table.ff-table thead th{border-bottom:2px solid var(--border,#2a2a2a);text-align:left}
+    table.ff-table tfoot td{font-weight:700}
+    .nowrap{white-space:nowrap}
+    .right{text-align:right}
+    .center{text-align:center}
+
+    .avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px solid var(--border,#2a2a2a)}
+    @media (max-width:720px){ .ff-tight .ff-details{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a href="../index.html" class="brand"><span>Professional Skills</span></a>
+    <nav class="nav-links" role="navigation">
+      <a href="../index.html#home" class="nav-link">Home</a>
+      <a href="../index.html#articles" class="nav-link active">Articles</a>
+    </nav>
+  </header>
+
+  <main class="section ff-tight">
+    <div class="container" data-aos="fade-up">
+      <a class="back-link" href="../index.html#articles">&larr; Back to Articles</a>
+
+      <header class="article-header">
+        <h1 class="article-title">Food Festival</h1>
+        <div class="article-meta-large">
+          <span class="article-meta">2025-07-29</span>
+          <span class="article-meta">Tags: Teamwork</span>
+        </div>
+      </header>
+
+      <article class="article-content">
+        <!-- 1) HERO -->
+        <section class="ff-hero" aria-label="Main event photos">
+          <figure>
+            <div class="ff-frame"><img src="../assets/foodfestteam.png" alt="Khutz stall — group photo" /></div>
+            <figcaption class="ff-caption">Main Photo 1 — Khutz stall</figcaption>
+          </figure>
+          <figure>
+            <div class="ff-frame"><img src="../assets/foodfestteam2.png" alt="Serving Saruwath & Cupcakes" /></div>
+            <figcaption class="ff-caption">Main Photo 2 — Serving Saruwath & Cupcakes</figcaption>
+          </figure>
+        </section>
+
+        <!-- 2) GALLERY -->
+        <section class="ff-gallery" aria-label="Gallery">
+          <h2 style="margin:0 0 .5rem">Gallery</h2>
+          <div class="ff-slider" id="ffSlider">
+            <div class="ff-track" id="ffTrack">
+              <div class="ff-slide"><img src="../assets/fd1.jpg" alt="Poster / branding" /></div>
+              <div class="ff-slide"><img src="../assets/fd2.jpg" alt="Stall setup" /></div>
+              <div class="ff-slide"><img src="../assets/fd3.jpg" alt="Saruwath prep" /></div>
+              <div class="ff-slide"><img src="../assets/fd4.jpg" alt="Cupcakes display" /></div>
+              <div class="ff-slide"><img src="../assets/fd5.jpg" alt="Customer queue" /></div>
+              <div class="ff-slide"><img src="../assets/fd6.jpg" alt="Team photo" /></div>
+              <div class="ff-slide"><img src="../assets/fd7.jpg" alt="Another team moment" /></div>
+            </div>
+            <div class="ff-nav">
+              <button class="ff-btn" id="ffPrev" type="button">◀</button>
+              <button class="ff-btn" id="ffNext" type="button">▶</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3) DETAILS (tight spacing + aligned tables) -->
+        <section class="ff-details" aria-label="Event details">
+          <!-- Event Summary -->
+          <div class="ff-card">
+            <h2>Event Summary</h2>
+            <div class="table-wrap">
+              <table class="ff-table">
+                <tbody>
+                  <tr><th class="nowrap">Date</th><td>29 July 2025</td></tr>
+                  <tr><th>Group / Stall</th><td>Khutz — Saruwath &amp; Cupcakes</td></tr>
+                  <tr><th>Purpose</th><td>Entrepreneurship, teamwork, real-world operations</td></tr>
+                  <tr><th>Deliverables</th><td>Branding, procurement, hygiene, sales ops, cash handling</td></tr>
+                  <tr><th>Report (PDF)</th><td><a href="../assets/food-festival-evaluation.pdf" download>Download Evaluation Report</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Objectives -->
+          <div class="ff-card">
+            <h2>Objectives &amp; Goals</h2>
+            <ul>
+              <li>Gain practical experience in entrepreneurship and event management.</li>
+              <li>Generate profit through Saruwath &amp; Cupcake sales.</li>
+              <li>Deliver an enjoyable, quality food experience.</li>
+              <li>Strengthen collaboration and leadership skills.</li>
+              <li>Build a clear stall identity and practise problem-solving.</li>
+            </ul>
+          </div>
+
+          <!-- Team & Members (with photos) -->
+          <div class="ff-card">
+            <h2>Team &amp; Members (Khutz)</h2>
+            <div class="table-wrap">
+              <table class="ff-table">
+                <thead>
+                  <tr><th class="center">Photo</th><th>Name</th><th class="nowrap">Student ID</th><th>Primary Roles</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="center"><img class="avatar" src="../assets/kp2.JPG" alt="R.G. Kaveen" /></td><td>R.G. Kaveen</td><td class="nowrap">SA23644380</td><td>Saruwath section, prep &amp; service</td></tr>
+                  <tr><td class="center"><img class="avatar" src="../assets/sudharaka.png" alt="D.A.S.L. Thilakasiri" /></td><td>D.A.S.L. Thilakasiri</td><td class="nowrap">SA23627932</td><td>Procurement, customer engagement</td></tr>
+                  <tr><td class="center"><img class="avatar" src="../assets/chamika.png" alt="M.K. Chamika" /></td><td>M.K. Chamika</td><td class="nowrap">SA23251328</td><td>Procurement, Cupcakes section</td></tr>
+                  <tr><td class="center"><img class="avatar" src="../assets/chirantha.png" alt="W.A.C.S. Weerasinha" /></td><td>W.A.C.S. Weerasinha</td><td class="nowrap">SA23630666</td><td>Decor &amp; branding, emergency resources</td></tr>
+                  <tr><td class="center"><img class="avatar" src="../assets/imantha.png" alt="I.V. Medawela" /></td><td>I.V. Medawela</td><td class="nowrap">SA23640870</td><td>Decor &amp; branding, Saruwath section</td></tr>
+                  <tr><td class="center"><img class="avatar" src="../assets/members/aloka.jpg" alt="K.S. Aloka" /></td><td>K.S. Aloka</td><td class="nowrap">SA23726796</td><td>Marketing &amp; posters, Cupcakes section</td></tr>
+                  <tr><td class="center"><img class="avatar" src="../assets/sasith.png" alt="J.M.S.C. Hansaka" /></td><td>J.M.S.C. Hansaka</td><td class="nowrap">SA23758612</td><td>Cashier, marketing support</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Timeline -->
+          <div class="ff-card">
+            <h2>Planning &amp; Execution — Timeline</h2>
+            <div class="table-wrap">
+              <table class="ff-table">
+                <thead><tr><th>Phase</th><th>Activities</th></tr></thead>
+                <tbody>
+                  <tr><td>Week 1</td><td>Brainstorm food ideas &amp; branding</td></tr>
+                  <tr><td>Week 2</td><td>Procurement plan &amp; role assignment</td></tr>
+                  <tr><td>Week 3</td><td>Marketing &amp; promotions</td></tr>
+                  <tr><td>Event Day (29 Jul)</td><td>Setup, execution, sales</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Roles -->
+          <div class="ff-card">
+            <h2>Roles — Preparation</h2>
+            <div class="table-wrap">
+              <table class="ff-table">
+                <thead><tr><th>Role</th><th>Assigned To</th></tr></thead>
+                <tbody>
+                  <tr><td>Procurement</td><td>Thilakasiri, Chamika</td></tr>
+                  <tr><td>Marketing &amp; Posters</td><td>Aloka, Hansaka</td></tr>
+                  <tr><td>Decorations &amp; Branding</td><td>Weerasinha, Medawela</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="ff-card">
+            <h2>Roles — Event Execution</h2>
+            <div class="table-wrap">
+              <table class="ff-table">
+                <thead><tr><th>Area</th><th>Assigned To</th></tr></thead>
+                <tbody>
+                  <tr><td>Cashier</td><td>Hansaka</td></tr>
+                  <tr><td>Saruwath Section</td><td>Kaveen, Medawela</td></tr>
+                  <tr><td>Cupcakes Section</td><td>Chamika, Aloka</td></tr>
+                  <tr><td>Customer Engagement</td><td>Thilakasiri</td></tr>
+                  <tr><td>Stall Setup &amp; Decoration</td><td>All members</td></tr>
+                  <tr><td>Emergency Resources</td><td>Weerasinha</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Post / Challenges / Financials -->
+          <div class="ff-card">
+            <h2>Post-event</h2>
+            <ul>
+              <li>Area clean-up and responsible waste disposal</li>
+              <li>Sales recording and profit calculation</li>
+            </ul>
+          </div>
+
+          <div class="ff-card">
+            <h2>Challenges &amp; Solutions</h2>
+            <div class="table-wrap">
+              <table class="ff-table">
+                <thead><tr><th>Challenge</th><th>Solution</th></tr></thead>
+                <tbody>
+                  <tr><td>Inventory shortage</td><td>Emergency top-up from nearby suppliers</td></tr>
+                  <tr><td>Change shortage</td><td>Exchanged notes with neighbouring stalls</td></tr>
+                  <tr><td>Time pressure</td><td>Quick-response sub-teams during rush</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="ff-card">
+            <h2>Financial Overview</h2>
+            <div class="table-wrap">
+              <table class="ff-table">
+                <thead><tr><th>Item</th><th class="right">Unit Price</th><th class="right">Qty</th><th class="right">Revenue</th></tr></thead>
+                <tbody>
+                  <tr><td>Saruwath</td><td class="right">100</td><td class="right">65</td><td class="right">6,500</td></tr>
+                  <tr><td>Cupcakes</td><td class="right">150</td><td class="right">54</td><td class="right">8,100</td></tr>
+                </tbody>
+                <tfoot><tr><td><strong>Total</strong></td><td></td><td class="right"><strong>119</strong></td><td class="right"><strong>14,600</strong></td></tr></tfoot>
+              </table>
+            </div>
+            <p><strong>Initial Investment:</strong> 14,000 &nbsp;|&nbsp; <strong>Net Profit:</strong> 600</p>
+          </div>
+
+          <!-- Actions & Documents -->
+          <div class="ff-card"><h2>What I did</h2><p>Coordinated stalls &amp; logistics, handled volunteer rosters, and managed cash reconciliation. Ensured hygiene and smooth service during peak periods.</p></div>
+          <div class="ff-card"><h2>Reflection</h2><p>Contingency planning and clear communication under pressure were key. We balanced speed with quality and kept customers engaged.</p></div>
+          <div class="ff-card">
+            <h2>Next steps</h2>
+            <ul><li>Create checklists for roles, hygiene, and cash handling.</li><li>Refine demand estimates and float management.</li><li>Prepare backup suppliers for fast restocking.</li></ul>
+          </div>
+          <div class="ff-card">
+            <h2>Documents</h2>
+            <ul>
+              <li><a href="../assets/food-festival-evaluation.pdf" download>Project Evaluation Report (PDF)</a></li>
+              <li><a href="../assets/food-festival-budget.xlsx" download>Budget &amp; Sales Sheet (XLSX)</a></li>
+            </ul>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer"><p>© <span id="year"></span> Sudharaka Lakshan</p></footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="../script.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.AOS) AOS.init({ duration: 700, once: true });
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // compact slider scroll
+      const track = document.getElementById('ffTrack');
+      document.getElementById('ffPrev')?.addEventListener('click', () => track.scrollBy({ left: -220, behavior: 'smooth' }));
+      document.getElementById('ffNext')?.addEventListener('click', () => track.scrollBy({ left:  220, behavior: 'smooth' }));
+    });
+  </script>
+</body>
+</html>
