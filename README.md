@@ -85,13 +85,8 @@ the professional image I present to the industry.
 
 🔗 **GitHub Pages:**  
 Add link after deploying 👇  
-`https://username.github.io/Professional_Skills_Portfolio/`
+`https://sudharaka2010.github.io/professional-skills-portfolio/`
 
 ---
 
-## 📥 How to Run Locally
 
-```bash
-git clone https://github.com/sudharaka2010/Professional_Skills_Portfolio.git
-cd Professional_Skills_Portfolio
-open index.html   # or double-click to open in browser
